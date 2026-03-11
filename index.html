@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsh Pratap Singh | Portfolio</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Winky+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+body {
+  margin: 0;
+  overflow: hidden; /* Keep this - prevents double scrollbars */
+  font-family: 'Winky Sans', sans-serif;
+  color: #e0f0ff;
+}
+    /* canvas fills background */
+  #bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+}
+
+    /* overlay content – dark tech glass panel */
+  /* FIXED CONTENT SCROLLING - replace your existing .content */
+.content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  pointer-events: none;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+/* Remove the huge padding you added - replace with this */
+@media screen and (max-width: 768px) {
+  .content {
+    padding: 0.8rem;
+    align-items: flex-start; /* Better alignment on mobile */
+  }
+  
+  .link-hub {
+    margin: 2rem auto; /* Centers with space top/bottom */
+  }
+
+  
+}
+  /* Card adjustments */
+.link-hub {
+  max-width: 1000px;
+  width: 100%;
+  background: rgba(5, 10, 20, 0.7); /* Slight background for readability */
+  backdrop-filter: blur(2px) saturate(200%);
+  -webkit-backdrop-filter: blur(12px) saturate(200%);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  border-radius: 2rem 1.5rem 2rem 1.5rem;
+  padding: 2rem 1.8rem; /* Slightly reduced padding */
+  pointer-events: auto;
+  transition: border-color 0.2s;
+  margin: 1.5rem auto; /* Added margin for scrolling space */
+}
+
+    .link-hub:hover {
+      border-color: #0ff;
+      box-shadow: 0 35px 70px -8px #0ff6, inset 0 0 50px #0ff4;
+    }
+
+    /* ===== GREETING with typewriter ===== */
+    .greet-block {
+      margin-bottom: 1.8rem;
+    }
+
+    .typer-container {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.3rem;
+      font-size: clamp(2rem, 8vw, 4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      min-height: 5rem;
+    
+    }
+.static-part {
+  color: #b5f0ff;
+  letter-spacing: -0.02em;
+  /* Remove text-shadow */
+}
+
+  .dynamic-text {
+  display: inline-flex;
+  background: linear-gradient(145deg, #9fd9ff, #c0b6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  border-right: 3px solid #0ff;
+  padding-right: 6px;
+  animation: blinkCursor 1s step-end infinite;
+  font-weight: 700;
+  /* Remove filter/drop-shadow */
+}
+
+    @keyframes blinkCursor {
+      0%, 100% { border-color: #0ff; }
+      50% { border-color: transparent; }
+    }
+
+    .sub-greet {
+  color: #b2d9ff;
+  font-size: 1.1rem;
+  margin-top: 0.8rem;
+  padding-left: 0.5rem;
+  border-left: 3px solid #0ff;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sub-greet i {
+  color: #0ff;
+  font-size: 1.2rem;
+  opacity: 0.9;
+  transition: all 0.2s ease;
+}
+
+.sub-greet i:hover {
+  color: #ffea80;
+  transform: scale(1.2);
+}
+    /* ===== CONTACT STRIP ===== */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      background: rgba(0, 255, 255, 0.05);
+      border-radius: 60px;
+      padding: 1rem 2rem;
+      margin: 2rem 0 2.5rem 0;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      justify-content: center;
+      backdrop-filter: blur(5px);
+    }
+
+  .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  color: #d3f2ff;
+  text-decoration: none;
+  background: rgba(0, 30, 50, 0.5);
+  padding: 0.5rem 1.2rem;
+  border-radius: 40px;
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  transition: all 0.2s ease;
+}
+
+    .contact-item i {
+  font-size: 1.4rem;
+  color: #0ff;
+  transition: 0.2s;
+}
+.contact-item:hover i {
+  color: #ffea80;
+  transform: scale(1.05);
+  /* Remove filter */
+}
+
+    .contact-item:hover i {
+      color: #ffea80;
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 12px gold);
+    }
+
+    /* ===== LINK GRID ===== */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2.5rem;
+    }
+
+    .link-tile {
+  background: rgba(10, 25, 45, 0.6);
+  backdrop-filter: blur(6px);
+  border-radius: 1.5rem 1rem 1.5rem 1rem;
+  padding: 1.8rem 0.8rem;
+  text-align: center;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  color: #e0f0ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  /* Remove box-shadow */
+}
+    /* cyber glow line */
+  .link-tile::after {
+  display: none; /* Remove the cyber glow line */
+}
+
+    .link-tile:hover {
+      transform: scale(1.04) translateY(-8px);
+      border-color: #ffb84d;
+      background: rgba(0, 40, 60, 0.9);
+      box-shadow: 0 25px 30px -10px #0ff, 0 0 30px #ffb84d3a inset;
+      border-radius: 1.5rem 2.5rem 1.5rem 2.5rem;
+    }
+
+    .link-tile:hover::after {
+      opacity: 0.2;
+    }
+
+  .link-tile i {
+  font-size: 2.5rem;
+  color: #4da6ff;
+  transition: 0.2s;
+  /* Remove filter */
+}
+
+.link-tile:hover i {
+  transform: scale(1.1);
+  color: #ffdb8b;
+  /* Remove filter */
+}
+
+.link-tile span {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffffff; /* Solid color instead of gradient */
+}
+
+.link-tile small {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  color: #aad0ff;
+}
+
+.tile-special {
+  background: rgba(0, 100, 150, 0.3);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  /* Remove box-shadow */
+}
+
+
+    /* ===== LIVE BADGE ===== */
+    .live-badge {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      color: #a0d0ff;
+      font-size: 1rem;
+      align-items: center;
+    }
+    .live-badge i {
+      color: #0ff;
+      font-size: 1.4rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.8; text-shadow: 0 0 4px cyan; }
+      50% { opacity: 1; text-shadow: 0 0 15px magenta, 0 0 5px blue; transform: scale(1.1); }
+    }
+
+    /* responsive */
+  /* Responsive improvements */
+@media (max-width: 768px) {
+  .link-hub {
+    padding: 1.5rem 1rem;
+    border-radius: 1.5rem 1rem 1.5rem 1rem;
+  }
+  
+  .contact-row {
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+  }
+  
+  .contact-item {
+    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .contact-item i {
+    font-size: 1.2rem;
+  }
+  
+  .links-grid {
+    gap: 1rem;
+  }
+  
+  .link-tile {
+    padding: 1.5rem 0.5rem;
+  }
+  
+  .link-tile i {
+    font-size: 2rem;
+  }
+  
+  .link-tile span {
+    font-size: 1.1rem;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .typer-container {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    min-height: 3.5rem;
+  }
+  
+  .sub-greet {
+    font-size: 0.95rem;
+  }
+  
+  .contact-row {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 2rem;
+  }
+  
+  .contact-item {
+    justify-content: center;
+  }
+  
+  .links-grid {
+    grid-template-columns: 1fr; /* Stack on very small screens */
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Three.js canvas injected here -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- UI overlay -->
+  <div class="content">
+    <main class="link-hub">
+
+      <!-- GREETING typewriter (hi HR, see my portfolio) -->
+<div class="greet-block">
+  <div class="typer-container">
+    <span class="static-part">Hi </span> <span> </span>
+    <span class="dynamic-text" id="typewriter1"></span>
+  </div>
+  <div class="typer-container" style="font-size: clamp(1.8rem, 7vw, 3.5rem); margin-top: -0.2rem;">
+    <span class="static-part">  </span>
+    <span class="dynamic-text" id="typewriter2"></span>
+  </div>
+  <div class="sub-greet">
+    <i class="fas fa-microchip"></i>
+    <i class="fas fa-code"></i>
+    <i class="fas fa-terminal"></i>
+    <span style="margin: 0 6px;">Full-stack · Creative Technologist</span>
+    <i class="fas fa-brackets-curly"></i>
+    <i class="fas fa-laptop-code"></i>
+    <i class="fas fa-cpu"></i>
+  </div>
+</div>
+      <!-- contact row (call, whatsapp, mail) -->
+      <div class="contact-row">
+        <a href="tel:+917388241419" class="contact-item" title="call now">
+          <i class="fas fa-phone-alt"></i> +91 7388241419
+        </a>
+        <a href="https://wa.me/917388241419" class="contact-item" title="WhatsApp chat" target="_blank">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="mailto:sainythakur@gmail.com" class="contact-item" title="send email">
+          <i class="fas fa-envelope"></i> sainythakur@gmail.com
+        </a>
+      </div>
+
+      <!-- link grid -->
+      <div class="links-grid">
+        <a href="https://sainy98.github.io/portfolio" target="_blank" class="link-tile tile-special">
+          <i class="fas fa-briefcase"></i>
+          <span>Portfolio</span>
+          <small>sainy98.github.io/portfolio</small>
+        </a>
+        <a href="https://www.linkedin.com/in/sainythakur" target="_blank" class="link-tile">
+          <i class="fab fa-linkedin-in"></i>
+          <span>LinkedIn</span>
+          <small>sainythakur</small>
+        </a>
+        <a href="https://www.pratapsolution.com" target="_blank" class="link-tile">
+          <i class="fas fa-globe"></i>
+          <span>Personal site</span>
+          <small>pratapsolution.com</small>
+        </a>
+        <div class="link-tile" style="cursor:default; background: #0a1428;">
+          <i class="fas fa-cubes"></i>
+          <span>interactive</span>
+          <small>tap any card</small>
+        </div>
+      </div>
+
+      <!-- footer badge -->
+      <div class="live-badge">
+        <i class="fas fa-satellite-dish"></i>
+        <span>Open To Work</span>
+        <i class="fas fa-bolt"></i>
+      </div>
+    </main>
+  </div>
+
+  <!-- Three.js library -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.126.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    // ----- Three.js animated tech background (dark theme, glowing particles, lines) -----
+    import * as THREE from 'three';
+
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050b18); // deep dark blue/black
+    
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 30;
+    
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // --- Lights (ambient subtle) ---
+    const ambient = new THREE.AmbientLight(0x404060);
+    scene.add(ambient);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    dirLight.position.set(1, 2, 5);
+    scene.add(dirLight);
+
+    // --- Core tech elements: floating wireframe globe + particles + grid + lines ---
+    
+    // 1. Central glowing wireframe sphere (low opacity)
+    const sphereGeo = new THREE.IcosahedronGeometry(6, 2);
+    const sphereMat = new THREE.MeshPhongMaterial({
+      color: 0x00aaff,
+      emissive: 0x004466,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.2,
+      shininess: 30
+    });
+    const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+    sphere.position.set(0, 0, 0);
+    scene.add(sphere);
+
+    // 2. inner small core
+    const innerSphereGeo = new THREE.SphereGeometry(2, 16, 16);
+    const innerSphereMat = new THREE.MeshStandardMaterial({
+      color: 0x2266aa,
+      emissive: 0x113355,
+      transparent: true,
+      opacity: 0.3
+    });
+    const innerSphere = new THREE.Mesh(innerSphereGeo, innerSphereMat);
+    scene.add(innerSphere);
+
+    // 3. particle system (floating stars/tech dots)
+    const particlesGeo = new THREE.BufferGeometry();
+    const particlesCount = 2000;
+    const posArray = new Float32Array(particlesCount * 3);
+    const colorArray = new Float32Array(particlesCount * 3);
+    
+    for(let i = 0; i < particlesCount * 3; i += 3) {
+      // positions in a sphere-ish cloud
+      const r = 20 + Math.random() * 30;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      
+      posArray[i] = Math.sin(phi) * Math.cos(theta) * r;
+      posArray[i+1] = Math.sin(phi) * Math.sin(theta) * r;
+      posArray[i+2] = Math.cos(phi) * r;
+      
+      // colors: cyan, blue, purple-ish
+      const choice = Math.random();
+      let rCol, gCol, bCol;
+      if (choice < 0.5) {
+        rCol = 0.2; gCol = 0.8; bCol = 1.0; // cyan
+      } else if (choice < 0.8) {
+        rCol = 0.6; gCol = 0.3; bCol = 1.0; // purple
+      } else {
+        rCol = 0.0; gCol = 0.9; bCol = 0.8; // mint
+      }
+      
+      colorArray[i] = rCol;
+      colorArray[i+1] = gCol;
+      colorArray[i+2] = bCol;
+    }
+    
+    particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+    
+    const particlesMat = new THREE.PointsMaterial({
+      size: 0.25,
+      vertexColors: true,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    
+    const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particlesMesh);
+
+    // 4. grid floor (large, rotated)
+    const gridHelper = new THREE.GridHelper(80, 40, 0x00ffff, 0x336699);
+    gridHelper.position.y = -15;
+    gridHelper.position.z = -10;
+    gridHelper.material.opacity = 0.15;
+    gridHelper.material.transparent = true;
+    scene.add(gridHelper);
+
+    // 5. floating lines / cubes tech
+    const lineGroup = new THREE.Group();
+    for (let i = 0; i < 30; i++) {
+      const length = 2 + Math.random() * 6;
+      const geo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3((Math.random()-0.5)*length, (Math.random()-0.5)*length, (Math.random()-0.5)*length)
+      ]);
+      const mat = new THREE.LineBasicMaterial({ color: Math.random() * 0xffffff, transparent: true, opacity: 0.2 });
+      const line = new THREE.Line(geo, mat);
+      line.position.set((Math.random()-0.5)*40, (Math.random()-0.5)*40, (Math.random()-0.5)*40);
+      lineGroup.add(line);
+    }
+    scene.add(lineGroup);
+
+    // 6. small cubes floating
+    const cubeGroup = new THREE.Group();
+    for (let i = 0; i < 15; i++) {
+      const size = 0.4 + Math.random()*0.5;
+      const geo = new THREE.BoxGeometry(size, size, size);
+      const mat = new THREE.MeshStandardMaterial({ color: 0x44aaff, emissive: 0x114477, wireframe: true });
+      const cube = new THREE.Mesh(geo, mat);
+      cube.position.set((Math.random()-0.5)*60, (Math.random()-0.5)*60, (Math.random()-0.5)*60);
+      cubeGroup.add(cube);
+    }
+    scene.add(cubeGroup);
+
+    // animation variables
+    let clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      
+      const delta = clock.getDelta();
+      const elapsedTime = performance.now() * 0.001; // seconds
+
+      // rotate sphere and inner sphere slowly
+      sphere.rotation.x += 0.0005;
+      sphere.rotation.y += 0.0008;
+      innerSphere.rotation.x += 0.0003;
+      innerSphere.rotation.y -= 0.0004;
+      
+      // rotate particle cloud
+      particlesMesh.rotation.y += 0.0001;
+      particlesMesh.rotation.x += 0.00005;
+      
+      // rotate line group
+      lineGroup.rotation.y += 0.0002;
+      lineGroup.rotation.x += 0.00015;
+      
+      // subtle bounce for grid
+      gridHelper.position.y = -15 + Math.sin(elapsedTime * 0.5) * 2;
+      
+      // cube group rotation
+      cubeGroup.rotation.y += 0.0003;
+      cubeGroup.rotation.z += 0.0002;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // resize handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ----- Typewriter effect for greeting (same as before, but with dark style) -----
+    // (runs in the same script, but we keep it separate)
+  // ----- Dynamic Typewriter that cycles through multiple phrases -----
+const el1 = document.getElementById('typewriter1');
+const el2 = document.getElementById('typewriter2');
+
+if (el1 && el2) {
+  // All your cool messages in one place - cycles through dynamically
+  const phrases1 = [
+    "HR 👋", 
+    "Recruiter", 
+    "Talent Scout", 
+    "HR Hero",
+    "Dream Team",
+    "Future Boss",
+    "Hiring Guru"
+  ];
+  
+  const phrases2 = [
+    "see my portfolio",
+    "let's connect",
+    "hire the best",
+    "debug my resume",
+    "fork my profile",
+    "let's build together",
+    "I'm the one",
+    "ready to join",
+    "check my work",
+    "merge me in"
+  ];
+  
+  const speed = 80;
+  const pauseBetween = 1800;
+  const switchPhrasePause = 300;
+  
+  let phraseIndex1 = 0;
+  let phraseIndex2 = 0;
+  let idx1 = 0, idx2 = 0;
+  let dir1 = 1, dir2 = 1;
+  let wait1 = false, wait2 = false;
+  let switching1 = false, switching2 = false;
+
+  el1.textContent = '';
+  el2.textContent = '';
+
+  function getCurrentPhrase1() {
+    return phrases1[phraseIndex1];
+  }
+  
+  function getCurrentPhrase2() {
+    return phrases2[phraseIndex2];
+  }
+
+  function moveToNextPhrase1() {
+    phraseIndex1 = (phraseIndex1 + 1) % phrases1.length;
+    idx1 = 0;
+    dir1 = 1;
+    switching1 = false;
+  }
+  
+  function moveToNextPhrase2() {
+    phraseIndex2 = (phraseIndex2 + 1) % phrases2.length;
+    idx2 = 0;
+    dir2 = 1;
+    switching2 = false;
+  }
+
+  function typeLoop() {
+    // Handle first line
+    if (!wait1 && !switching1) {
+      if (dir1 === 1) {
+        // typing
+        if (idx1 < getCurrentPhrase1().length) {
+          idx1++;
+          el1.textContent = getCurrentPhrase1().substring(0, idx1);
+        } else {
+          // full word, start waiting then delete
+          wait1 = true;
+          setTimeout(() => { 
+            dir1 = -1; 
+            wait1 = false; 
+          }, pauseBetween);
+        }
+      } else {
+        // deleting
+        if (idx1 > 0) {
+          idx1--;
+          el1.textContent = getCurrentPhrase1().substring(0, idx1);
+        } else {
+          // fully deleted, move to next phrase
+          switching1 = true;
+          setTimeout(() => {
+            moveToNextPhrase1();
+          }, switchPhrasePause);
+        }
+      }
+    }
+
+    // Handle second line
+    if (!wait2 && !switching2) {
+      if (dir2 === 1) {
+        // typing
+        if (idx2 < getCurrentPhrase2().length) {
+          idx2++;
+          el2.textContent = getCurrentPhrase2().substring(0, idx2);
+        } else {
+          // full word, start waiting then delete
+          wait2 = true;
+          setTimeout(() => { 
+            dir2 = -1; 
+            wait2 = false; 
+          }, pauseBetween);
+        }
+      } else {
+        // deleting
+        if (idx2 > 0) {
+          idx2--;
+          el2.textContent = getCurrentPhrase2().substring(0, idx2);
+        } else {
+          // fully deleted, move to next phrase
+          switching2 = true;
+          setTimeout(() => {
+            moveToNextPhrase2();
+          }, switchPhrasePause);
+        }
+      }
+    }
+    
+    setTimeout(typeLoop, speed);
+  }
+  
+  setTimeout(typeLoop, 400);
+}
+    // small micro interaction for tiles (random rotation)
+    const tiles = document.querySelectorAll('.link-tile');
+    tiles.forEach(t => {
+      t.addEventListener('mouseenter', () => {
+        if (t.hasAttribute('href') || t.style.cursor !== 'default') {
+          const rot = (Math.random() * 1.2 - 0.6).toFixed(1);
+          t.style.transform = `scale(1.04) translateY(-8px) rotate(${rot}deg)`;
+        }
+      });
+      t.addEventListener('mouseleave', () => {
+        t.style.transform = '';
+      });
+    });
+
+  </script>
+</body>
+</html>
